@@ -2,6 +2,11 @@
 
 A full-stack phone book management application built with **Vue.js 3** and **Java Spring Boot**.
 
+<summary>📺 Demo Video</summary>
+
+[p2-java.webm](https://github.com/user-attachments/assets/2e352275-74ca-4d94-9bdf-5543f35a8c56)
+
+
 ## 📋 Overview
 
 This application provides a complete solution for managing phone book entries with a modern web interface and RESTful API backend.
