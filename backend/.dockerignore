@@ -1,0 +1,7 @@
+# Ignore everything
+*
+
+# Include only what's needed
+!pom.xml
+!src/
+!.mvn/

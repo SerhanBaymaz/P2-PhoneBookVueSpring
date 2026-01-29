@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -19,6 +17,24 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phonebook-backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/phonebook
+      DATABASE_USERNAME: phonebook
+      DATABASE_PASSWORD: phonebook123
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - phonebook-network
+    restart: unless-stopped
 
 volumes:
   postgres_data:
